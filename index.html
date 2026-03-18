@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>睿土智汇科技有限公司 | pad桌面管家 | 极简效能，自在扩展</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* 头部样式 - 优化公司标识显示 */
+        header {
+            position: relative;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-bottom: 5px solid #007bff;
+            background: 
+                linear-gradient(to right, rgba(0, 123, 255, 0.85), rgba(0, 86, 179, 0.9)),
+                url('1.jpg') center/contain no-repeat,
+                url('1.jpg') 20% 50%/150px auto no-repeat,
+                url('1.jpg') 80% 50%/150px auto no-repeat;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-position: center 70%, 20% 50%, 80% 50%;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 123, 255, 0.3);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            background-color: rgba(0, 123, 255, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+
+        /* 产品概述部分 */
+        .product-section {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: #007bff;
+            position: relative;
+            padding-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background-color: #28a745;
+            border-radius: 3px;
+        }
+
+        .product-description {
+            font-size: 1.3rem;
+            max-width: 1100px;
+            margin: 0 auto 60px;
+            text-align: center;
+            line-height: 2.0;
+            color: #444;
+        }
+
+        /* 产品详细信息部分 - 新增板块 */
+        .product-details-section {
+            padding: 100px 0;
+            background-color: #f0f7ff;
+            position: relative;
+        }
+
+        .product-details-container {
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+        }
+
+        .product-images {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .product-image-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease;
+        }
+
+        .product-image-container:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-bottom: 3px solid #28a745;
+        }
+
+        .image-caption {
+            padding: 20px;
+            background-color: white;
+            text-align: center;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .product-specs {
+            background-color: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .specs-title {
+            color: #007bff;
+            margin-bottom: 35px;
+            font-size: 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .spec-item {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #007bff;
+        }
+
+        .spec-item h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .spec-item p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* 竖向排布特征部分 */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            margin-top: 60px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature {
+            background-color: #f0f7ff;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-left: 8px solid #007bff;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: flex-start;
+            min-height: 200px;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 123, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #007bff;
+            margin-right: 30px;
+            min-width: 80px;
+            text-align: center;
+            background: rgba(0, 123, 255, 0.1);
+            border-radius: 50%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        .feature h3 {
+            color: #007bff;
+            margin-bottom: 25px;
+            font-size: 1.7rem;
+            font-weight: 600;
+        }
+
+        .feature p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        /* 营销策略部分 - 已从营销计划改为营销策略 */
+        .plans-section {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+        }
+
+        /* 竖向排布营销策略 */
+        .plans-container {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            margin-top: 60px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .plan-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 300px;
+        }
+
+        @media (min-width: 992px) {
+            .plan-card {
+                flex-direction: row;
+                height: 320px;
+            }
+        }
+
+        .plan-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+        }
+
+        /* 调整图片显示，确保完全显示 */
+        .plan-image {
+            width: 100%;
+            height: 280px;
+            object-fit: contain; /* 从cover改为contain，确保图片完全显示 */
+            border-bottom: 3px solid #28a745;
+            background-color: #f8f9fa; /* 添加背景色，避免透明背景时显示问题 */
+            padding: 10px; /* 添加内边距，使图片不贴边 */
+        }
+
+        @media (min-width: 992px) {
+            .plan-image {
+                width: 45%;
+                height: 100%;
+                border-bottom: none;
+                border-right: 3px solid #28a745;
+            }
+        }
+
+        .plan-content {
+            padding: 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .plan-title {
+            color: #007bff;
+            margin-bottom: 25px;
+            font-size: 1.9rem;
+            font-weight: 600;
+        }
+
+        .plan-summary {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .plan-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 220px;
+            text-align: center;
+            align-self: flex-start;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .plan-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        /* 产品型号部分 */
+        .models-section {
+            padding: 100px 0;
+            background-color: #f0f7ff;
+        }
+
+        .models-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .model-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .model-header {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .model-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .model-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .model-features {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .model-features ul {
+            list-style-type: none;
+        }
+
+        .model-features li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .model-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .model-action {
+            padding: 0 30px 30px;
+            text-align: center;
+        }
+
+        .model-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #007bff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .model-button:hover {
+            background-color: transparent;
+            color: #007bff;
+        }
+
+        /* 用户评价部分 */
+        .reviews-section {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+        }
+
+        .section-intro {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            line-height: 1.9;
+        }
+
+        /* 竖向排布用户评价 */
+        .reviews-container {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            margin-top: 60px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .review-card {
+            background-color: #f8f9fa;
+            border-radius: 20px;
+            padding: 45px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-left: 8px solid #007bff;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 250px;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 123, 255, 0.12);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .review-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: white;
+            font-weight: bold;
+            margin-right: 25px;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .review-user {
+            flex: 1;
+        }
+
+        .review-name {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .review-role {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .review-rating {
+            color: #ffc107;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+        }
+
+        .review-content {
+            color: #555;
+            line-height: 1.9;
+            font-style: italic;
+            position: relative;
+            font-size: 1.2rem;
+            padding-left: 20px;
+        }
+
+        .review-content::before {
+            content: '"';
+            font-size: 5rem;
+            color: #e0e7ff;
+            position: absolute;
+            top: -30px;
+            left: -15px;
+            font-family: Georgia, serif;
+            opacity: 0.8;
+        }
+
+        /* 蓝色联系模块部分 */
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            position: relative;
+        }
+
+        /* 竖向排布联系信息 */
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+            margin-top: 60px;
+        }
+
+        .contact-info, .quick-links, .marketing-plans {
+            width: 100%;
+        }
+
+        .contact-title {
+            font-size: 2.3rem;
+            margin-bottom: 35px;
+            color: white;
+            position: relative;
+            padding-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .contact-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background-color: #28a745;
+        }
+
+        .product-info {
+            margin-bottom: 40px;
+        }
+
+        .product-name {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .product-tagline {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 40px;
+            font-weight: 600;
+            background-color: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            display: inline-block;
+            max-width: 700px;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .contact-details {
+            margin-bottom: 50px;
+        }
+
+        .contact-item {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-item i {
+            margin-right: 20px;
+            color: #28a745;
+            font-style: normal;
+            font-weight: bold;
+            width: 30px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .social-icon:hover {
+            background-color: #28a745;
+            transform: translateY(-8px);
+            border-color: #28a745;
+        }
+
+        .links-list, .plans-list {
+            list-style-type: none;
+        }
+
+        .links-list li, .plans-list li {
+            margin-bottom: 22px;
+        }
+
+        .links-list a, .plans-list a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 10px 0;
+            border-bottom: 2px solid transparent;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .links-list a:hover, .plans-list a:hover {
+            color: #28a745;
+            border-bottom: 2px solid #28a745;
+        }
+
+        /* 模态窗口样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 1000px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+            position: relative;
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            padding: 35px 40px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+        }
+
+        .modal-title {
+            color: #007bff;
+            font-size: 2.3rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2.5rem;
+            color: #666;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: #333;
+            background-color: rgba(0,0,0,0.05);
+        }
+
+        .modal-body {
+            padding: 35px 40px;
+        }
+
+        .modal-section {
+            margin-bottom: 35px;
+        }
+
+        .modal-section h3 {
+            color: #007bff;
+            margin-bottom: 18px;
+            font-size: 1.7rem;
+            border-left: 6px solid #28a745;
+            padding-left: 18px;
+            font-weight: 600;
+        }
+
+        .modal-section h4 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            margin-top: 25px;
+        }
+
+        .modal-section p {
+            margin-bottom: 18px;
+            line-height: 1.9;
+            font-size: 1.2rem;
+            color: #444;
+        }
+
+        .modal-section ul {
+            padding-left: 30px;
+            margin-bottom: 25px;
+        }
+
+        .modal-section li {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* 为模态窗口设置背景图片 */
+        #warm-core-modal .modal {
+            background: url('2.jpg') center/contain no-repeat;
+            background-color: #f8f9fa; /* 添加背景色 */
+        }
+        
+        #charity-plan-modal .modal {
+            background: url('3.jpg') center/contain no-repeat;
+            background-color: #f8f9fa; /* 添加背景色 */
+        }
+
+        /* 模态窗口内容区域背景 */
+        .modal-header, .modal-body {
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #003f7f;
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            opacity: 0.9;
+            font-size: 1.15rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .plans-container, .features, .reviews-container, .contact-container, .models-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .plan-card, .feature, .review-card, .contact-info, .quick-links, .marketing-plans, .model-card {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .modal {
+                max-height: 90vh;
+            }
+            
+            .contact-title {
+                font-size: 2rem;
+            }
+            
+            .product-name {
+                font-size: 2.3rem;
+            }
+            
+            .product-images {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .product-image-container {
+                max-width: 100%;
+            }
+            
+            /* 响应式调整头部背景 */
+            header {
+                background: 
+                    linear-gradient(to right, rgba(0, 123, 255, 0.85), rgba(0, 86, 179, 0.9)),
+                    url('1.jpg') center/contain no-repeat;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .plan-button, .model-button {
+                width: 100%;
+            }
+            
+            .feature {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+            
+            .feature-icon {
+                margin-right: 0;
+                margin-bottom: 25px;
+                align-self: center;
+            }
+            
+            .plan-card {
+                min-height: auto;
+            }
+            
+            .contact-item {
+                font-size: 1.1rem;
+            }
+            
+            .product-tagline {
+                font-size: 1.3rem;
+                padding: 12px 20px;
+            }
+            
+            .header-content {
+                padding: 30px 20px;
+            }
+            
+            header {
+                min-height: 400px;
+            }
+            
+            .product-specs {
+                padding: 30px;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .plan-content {
+                padding: 25px;
+            }
+            
+            .feature, .review-card {
+                padding: 25px;
+            }
+            
+            .modal-header, .modal-body {
+                padding: 25px;
+            }
+            
+            header {
+                padding: 60px 0;
+                min-height: 350px;
+                background-position: center 60%;
+            }
+            
+            .product-specs {
+                padding: 20px;
+            }
+            
+            .spec-item {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 网站头部 - 已优化公司标识显示 -->
+    <header>
+        <div class="header-overlay"></div>
+        <div class="container">
+            <div class="header-content">
+                <h1>睿土智汇科技有限公司</h1>
+                <p class="subtitle">pad桌面管家 | 极简效能，自在扩展</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 产品概述部分 -->
+    <section class="product-section">
+        <div class="container">
+            <h2 class="section-title">产品概述</h2>
+            <p class="product-description">
+                睿土智汇科技致力于为18-35岁年轻消费群体打造全场景数码外设产品矩阵，以"场景适配、功能创新、高性价比、体验升级"为核心，聚焦平板电脑高效外设市场。我们的"pad桌面管家"集无线充电、扩展坞、键盘、鼠标垫于一体，实现四合一功能整合，彻底解决多设备办公的携带与使用痛点。
+            </p>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>无线充电技术</h3>
+                        <p>创新融合磁感应与电磁谐振技术，实现高效率、广范围、全功率覆盖的无线充电。支持10W-30W自适应功率调节，兼容Qi协议及华为、苹果、小米等主流品牌快充协议，为手机、平板、笔记本等多种设备提供便捷充电体验。</p>
+                    </div>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>可折叠键盘设计</h3>
+                        <p>采用双转轴对折设计，折叠后面积缩小至展开的1/2，轻松放入背包、平板夹层，真正实现"一铺即用，一收即走"。支持蓝牙5.0无线连接，兼容Windows、macOS、Android等主流系统，30天超长续航。</p>
+                    </div>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-expand-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>多功能扩展坞</h3>
+                        <p>配备USB 3.0高速接口，传输速度达5Gbps，是USB 2.0的10倍。支持多设备同时扩展，解决轻薄本接口不足问题，并可提供5V/2A应急供电，满足户外、差旅临时需求。</p>
+                    </div>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>三款容量选择</h3>
+                        <p>根据用户不同场景需求，提供轻薄款(10000mAh)、均衡款(15000mAh)、续航款(20000mAh)三种容量选择，分别针对便携通勤、日常办公、户外长续航等场景，精准适配用户需求。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新增：产品详细信息部分 -->
+    <section class="product-details-section">
+        <div class="container">
+            <h2 class="section-title">产品实物与规格</h2>
+            
+            <div class="product-details-container">
+                <div class="product-images">
+                    <div class="product-image-container">
+                        <img src="4.jpg" alt="pad桌面管家实物图1" class="product-image">
+                        <div class="image-caption">pad桌面管家 - 展开状态</div>
+                    </div>
+                    <div class="product-image-container">
+                        <img src="5.jpg" alt="pad桌面管家实物图2" class="product-image">
+                        <div class="image-caption">pad桌面管家 - 折叠状态</div>
+                    </div>
+                </div>
+                
+                <div class="product-specs">
+                    <h3 class="specs-title">产品核心技术规格</h3>
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <h3>无线充电技术</h3>
+                            <p>采用磁感应+电磁谐振双模技术，有效充电距离3-12mm，支持10W-30W自适应功率调节，兼容Qi、PMA等多种协议，充电效率接近有线充电水平。</p>
+                        </div>
+                        
+                        <div class="spec-item">
+                            <h3>内置电池技术</h3>
+                            <p>电芯循环寿命500次以上，支持10-30W PD快充及Qi2无线充电，输出支持多协议快充(PD3.0/QC4+/PPS/FCP/SCP/UFCS等)，配备USB-A×2和USB-C×1接口。</p>
+                        </div>
+                        
+                        <div class="spec-item">
+                            <h3>键盘技术</h3>
+                            <p>支持有线(USB3.0)/无线(蓝牙5.0)双模传输，无线传输距离≥10米，兼容Windows、macOS、Android系统，无线模式下待机续航可达30天以上。</p>
+                        </div>
+                        
+                        <div class="spec-item">
+                            <h3>折叠技术</h3>
+                            <p>双转轴对折设计，支持0°至180°任意角度悬停，折叠后三区叠合缝隙≤1.5mm，展开表面平整度≤0.5mm，转轴外壳采用锌合金材质，经过5000次开合测试无松动。</p>
+                        </div>
+                        
+                        <div class="spec-item">
+                            <h3>扩展坞技术</h3>
+                            <p>USB3.0接口支持5Gbps高速传输，是USB2.0的10倍。支持多接口扩展，插拔寿命超1万次，全系统兼容，内置过流、过压、静电防护，保障设备安全。</p>
+                        </div>
+                        
+                        <div class="spec-item">
+                            <h3>材料与工艺</h3>
+                            <p>转轴外壳采用锌合金，底板为PC+ABS合金(抗弯强度≥80MPa)，柔性电路板为双层FPC(铜厚1oz)，表面为微纹理布面(摩擦系数0.2~0.3，耐磨10万次)。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 营销策略部分 - 已从营销计划改为营销策略 -->
+    <section class="plans-section">
+        <div class="container">
+            <h2 class="section-title">营销策略</h2>
+            <div class="plans-container">
+                <!-- 暖芯策略 -->
+                <div class="plan-card" id="warm-core-card">
+                    <img src="2.jpg" alt="暖芯策略" class="plan-image">
+                    <div class="plan-content">
+                        <h3 class="plan-title">暖芯策略</h3>
+                        <p class="plan-summary">以NFC情感芯片为核心，打造功能+情感双核心产品。用户可为产品NFC芯片上传专属情感内容，分为给父母、伴侣、朋友三大场景，产品外壳镌刻专属情感标识，让每台设备成为兼具实用与情感价值的专属伙伴。</p>
+                        <button class="plan-button" onclick="openModal('warm-core-modal')">查看详情</button>
+                    </div>
+                </div>
+
+                <!-- 叠善公益策略 -->
+                <div class="plan-card" id="charity-plan-card">
+                    <img src="3.jpg" alt="叠善公益策略" class="plan-image">
+                    <div class="plan-content">
+                        <h3 class="plan-title">叠善公益策略</h3>
+                        <p class="plan-summary">将消费行为与公益责任绑定，用户购买产品后可参与现金抽奖，奖金仅限公益捐款使用。100%中奖无空奖，奖金金额1-200元不等，用户可自主选择公益项目进行捐赠，让每一次购买都成为向善选择。</p>
+                        <button class="plan-button" onclick="openModal('charity-plan-modal')">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品型号部分 -->
+    <section class="models-section">
+        <div class="container">
+            <h2 class="section-title">产品型号选择</h2>
+            <div class="models-container">
+                <!-- 轻薄款 -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-name">轻薄款</div>
+                        <div class="model-price">¥169</div>
+                    </div>
+                    <div class="model-features">
+                        <ul>
+                            <li>10000mAh容量，重量仅650g</li>
+                            <li>满足日常短时间外出充电需求</li>
+                            <li>符合航空携带标准，可轻松登机</li>
+                            <li>可折叠设计，便携收纳</li>
+                            <li>四合一功能集成，一垫多用</li>
+                        </ul>
+                    </div>
+                    <div class="model-action">
+                        <button class="model-button">立即购买</button>
+                    </div>
+                </div>
+
+                <!-- 均衡款 -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-name">均衡款</div>
+                        <div class="model-price">¥229</div>
+                    </div>
+                    <div class="model-features">
+                        <ul>
+                            <li>15000mAh容量，重量800g</li>
+                            <li>容量和体积的完美平衡</li>
+                            <li>满足多设备多次充电需求</li>
+                            <li>商务出差、日常办公首选</li>
+                            <li>全场景均衡适配，无明显短板</li>
+                        </ul>
+                    </div>
+                    <div class="model-action">
+                        <button class="model-button">立即购买</button>
+                    </div>
+                </div>
+
+                <!-- 续航款 -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-name">续航款</div>
+                        <div class="model-price">¥259</div>
+                    </div>
+                    <div class="model-features">
+                        <ul>
+                            <li>20000mAh大容量，重量1050g</li>
+                            <li>为设备提供持久电力支持</li>
+                            <li>适合长时间户外工作、旅行</li>
+                            <li>保留扩展坞数据传输功能</li>
+                            <li>优化充电加速技术，快充更高效</li>
+                        </ul>
+                    </div>
+                    <div class="model-action">
+                        <button class="model-button">立即购买</button>
+                    </div>
+                </div>
+
+                <!-- 情感服务 -->
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-name">情感服务</div>
+                        <div class="model-price">+¥30</div>
+                    </div>
+                    <div class="model-features">
+                        <ul>
+                            <li>NFC情感芯片定制服务</li>
+                            <li>可上传照片、视频、文字寄语</li>
+                            <li>专属情感标识镌刻</li>
+                            <li>手机一碰即可读取内容</li>
+                            <li>支持三大场景：亲情、爱情、友情</li>
+                        </ul>
+                    </div>
+                    <div class="model-action">
+                        <button class="model-button">了解详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用户评价部分 -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">用户试体验评价</h2>
+            <p class="section-intro">听听用户们如何评价我们的pad桌面管家。我们的用户来自不同场景，他们的真实反馈是我们不断进步的动力。</p>
+            
+            <div class="reviews-container">
+                <!-- 学生用户评价 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">张</div>
+                        <div class="review-user">
+                            <div class="review-name">试体验者张同学</div>
+                            <div class="review-role">大学生</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">★★★★★</div>
+                    <div class="review-content">
+                        "作为一名学生，我经常需要在图书馆、教室、宿舍之间移动学习。以前总是要带一大堆线缆和配件，现在一个pad桌面管家就解决了所有问题。轻薄款非常适合我，携带方便，充电也很快，大大提高了我的学习效率。"
+                    </div>
+                </div>
+                
+                <!-- 商务人士评价 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">李</div>
+                        <div class="review-user">
+                            <div class="review-name">试体验者李经理</div>
+                            <div class="review-role">商务人士</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">★★★★★</div>
+                    <div class="review-content">
+                        "经常出差，以前包里塞满了各种配件：充电宝、扩展坞、键盘、鼠标垫...现在一个均衡款pad桌面管家全部搞定。20000mAh的续航款特别适合长途旅行，还能同时给手机、平板、笔记本充电，扩展坞功能让临时办公变得轻松多了。"
+                    </div>
+                </div>
+                
+                <!-- 设计师评价 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">王</div>
+                        <div class="review-user">
+                            <div class="review-name">试体验者王设计师</div>
+                            <div class="review-role">视觉设计师</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">★★★★☆</div>
+                    <div class="review-content">
+                        "作为设计师，我经常带着iPad Pro到处跑。pad桌面管家解决了我在咖啡馆、机场等地办公的最大痛点：接口不足和充电问题。键盘手感不错，无线充电稳定，扩展坞让我能同时连接U盘和读卡器，工作效率大大提升。"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 蓝色联系模块部分 -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- 联系信息 -->
+                <div class="contact-info">
+                    <h2 class="contact-title">联系我们</h2>
+                    <div class="product-info">
+                        <div class="product-name">pad桌面管家</div>
+                        <div class="product-tagline">极简效能，自在扩展 - 为移动办公而生</div>
+                    </div>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-building"></i> 睿土智汇科技有限公司
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i> 德阳城市轨道交通职业学院
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i> 18384990922   17868362603
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i> 3511930667@qq.com   2608390203@qq.com
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i> 工作日 9:00-18:00
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <div class="social-icon">
+                            <i class="fab fa-weixin"></i>
+                        </div>
+                        <div class="social-icon">
+                            <i class="fab fa-weibo"></i>
+                        </div>
+                        <div class="social-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 快速链接 -->
+                <div class="quick-links">
+                    <h2 class="contact-title">快速链接</h2>
+                    <ul class="links-list">
+                        <li><a href="#top">首页</a></li>
+                        <li><a href="#about">关于我们</a></li>
+                        <li><a href="#products">产品中心</a></li>
+                        <li><a href="#models">型号选择</a></li>
+                        <li><a href="#events">活动资讯</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#support">技术支持</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 营销策略列表 -->
+                <div class="marketing-plans">
+                    <h2 class="contact-title">营销策略</h2>
+                    <ul class="plans-list">
+                        <li><a href="#" onclick="openModal('warm-core-modal'); return false;">暖芯策略</a></li>
+                        <li><a href="#" onclick="openModal('charity-plan-modal'); return false;">叠善公益策略</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">© 2026 睿土智汇科技有限公司 | 致力于将创新科技融入精工设计，让每一份投入，都获得远超预期的体验 | 极简效能，自在扩展</p>
+        </div>
+    </footer>
+
+    <!-- 模态窗口：暖芯策略详情 -->
+    <div class="modal-overlay" id="warm-core-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">暖芯策略详情</h2>
+                <button class="close-modal" onclick="closeModal('warm-core-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>策略背景</h3>
+                    <p>在情感消费与数码生活深度融合的当下，Z世代及年轻消费群体不再满足于产品基础功能，更追求情感寄托、仪式感表达与专属记忆留存。当代年轻人重视亲情陪伴、爱情仪式感、友情温度，渴望将照片、视频、心里话等私密情感内容，以更安全、专属、有质感的方式永久留存。结合消费趋势，具备情感功能的创意数码产品，溢价接受度更高，加价30元的情感定制方案，既符合用户消费习惯，又能实现产品差异化与品牌情感绑定。</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>核心口号</h3>
+                    <p>"芯藏万千话，情暖每一家"</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>策略内容</h3>
+                    <h4>1. 内容定制阶段</h4>
+                    <p>参与者为产品NFC芯片上传专属情感内容，分为三大场景：</p>
+                    <ul>
+                        <li><strong>给父母、长辈</strong>：祝福文字、家庭合照、温馨短视频、语音寄语</li>
+                        <li><strong>给伴侣</strong>：告白文字、情侣合照、纪念视频、恋爱纪念日记录</li>
+                        <li><strong>给朋友</strong>：暖心话语、合照、聚会视频、鼓励寄语</li>
+                    </ul>
+                    <p>可提交内容：高清照片(1-9张)、短视频(1分钟内)、文字寄语(200字内)，可选择系统提供的情感模板。</p>
+                    
+                    <h4>2. 产品与芯片规则</h4>
+                    <p>基础款为折叠平板配件，定制款仅在基础款上加价30元，内置独立NFC芯片；NFC内容一经写入，可支持手机一碰读取。</p>
+                    
+                    <h4>3. 专属情感标识</h4>
+                    <p>每台定制产品外壳镌刻专属情感标识(爱心、家字、星星等小图案)，附赠定制卡片，标注NFC使用说明与情感寄语摘要，提升仪式感与收藏价值。</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>策略时间</h3>
+                    <p>全年常态化开展，全年开放。发货期：7个工作日内完成。</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>参与对象</h3>
+                    <p>所有平板用户、数码爱好者，以及想为家人、爱人、朋友传递心意的消费群体。</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>售后与保障</h3>
+                    <p>支持内容预览确认，审核通过后开始写入芯片；非内容错误不支持退换，内容问题可免费重新写入。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态窗口：叠善公益策略详情 -->
+    <div class="modal-overlay" id="charity-plan-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">叠善公益策略详情</h2>
+                <button class="close-modal" onclick="closeModal('charity-plan-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>核心价值与定位</h3>
+                    <p>将消费行为与公益责任绑定，拒绝单纯的物质消费，更看重消费背后的社会意义。让每一次购买都成为向善选择，让每一次分享都传递品牌温度。促销不再是简单的降价让利，而是用户与品牌共同完成一次爱心传递。</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>核心口号</h3>
+                    <p>"购实用好物，捐暖心善意"</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>策略流程</h3>
+                    
+                    <h4>1. 抽奖资格与规则</h4>
+                    <ul>
+                        <li>消费者成功购买产品并确认收货后，系统自动绑定订单号与用户账号，生成专属抽奖码</li>
+                        <li>用户登录品牌官网，进入叠善公益策略活动专属页面，输入订单号完成验证，即可参与现金抽奖</li>
+                        <li>单笔有效订单仅限1次抽奖机会，多买多抽，上不封顶</li>
+                        <li>本次抽奖奖金仅限公益捐款使用，严禁提现、转赠、抵扣货款，全程由系统监管，杜绝资金挪用</li>
+                    </ul>
+                    
+                    <h4>2. 抽奖奖项设置</h4>
+                    <p>奖项全部为公益现金奖，100%中奖无空奖，最高奖金200元，具体档位如下：</p>
+                    <ul>
+                        <li><strong>一等奖</strong>：公益现金200元，为本次活动最高奖，中奖用户可获得专属公益回执与电子证书，占比3%</li>
+                        <li><strong>二等奖</strong>：公益现金100元，直接捐赠至用户选定项目，占比5%</li>
+                        <li><strong>三等奖</strong>：公益现金50元，定向投入对应公益项目，占比10%</li>
+                        <li><strong>爱心普惠奖</strong>：公益现金1元，保障每一位参与用户都能完成爱心捐赠</li>
+                    </ul>
+                    
+                    <h4>3. 官网捐款流程</h4>
+                    <ul>
+                        <li>中奖用户进入活动页面，查看中奖金额与捐款须知，确认奖金用途为公益捐款</li>
+                        <li>官网展示合规备案的公益项目，涵盖乡村助学、困境儿童帮扶、环保公益、山区设备捐赠等领域</li>
+                        <li>用户可编辑公益留言，内容可为爱心寄语、祝福话语、公益心愿等，支持实名展示或匿名隐藏</li>
+                        <li>确认信息后提交捐款，系统自动生成捐款凭证与专属编号，奖金实时划转至基金会专项账户</li>
+                    </ul>
+                    
+                    <h4>4. 专属回执与成果展示</h4>
+                    <ul>
+                        <li><strong>一等奖专属回执</strong>：中得200元一等奖的用户，捐款完成后，品牌联合合作基金会出具纸质专属公益回执，标注捐款金额、项目名称、捐款时间、专属编号，附带项目执行标识，邮寄至用户预留地址</li>
+                        <li><strong>全量成果公示</strong>：每季度结束后第15日至20日，官网全量公示本季度公益捐款明细、项目执行进度、成果反馈，全程接受公众监督</li>
+                    </ul>
+                    
+                    <h4>5. 违规处理规则</h4>
+                    <p>若用户中奖后发生订单退款、退货，抽奖资格即刻作废，已提交捐款申请自动失效，对应奖金原路撤回公益基金；恶意刷单、虚假下单骗取抽奖资格的行为，一经核实，立即取消该用户所有活动资格。</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>策略时间</h3>
+                    <p>活动全年常态化开展，用户确认收货后即刻激活抽奖权限，未确认收货、退款订单不具备参与资格；每季度结束后10个工作日内，对接正规公益机构完成捐款划转，同步启动对应公益项目执行。</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>参与对象</h3>
+                    <p>所有通过品牌官网、官方授权电商平台、线下正规门店，购买本产品的消费者，需完成订单支付、确认收货且无售后退款、退货记录，完成官网手机号绑定或账号注册后，即可获得抽奖资格，无年龄、地域、职业限制。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 打开模态窗口函数
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        }
+        
+        // 关闭模态窗口函数
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto'; // 恢复滚动
+        }
+        
+        // 点击模态窗口外部关闭
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal-overlay');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // 按ESC键关闭模态窗口
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal-overlay');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('睿土智汇科技产品网站已加载');
+            
+            // 为营销策略链接添加平滑滚动效果
+            const activityLinks = document.querySelectorAll('.plans-list a');
+            activityLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 已经在链接的onclick属性中处理了模态窗口打开
+                });
+            });
+            
+            // 为快速链接添加平滑滚动效果
+            const navLinks = document.querySelectorAll('.links-list a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    if(targetId && targetId !== 'top') {
+                        const targetSection = document.getElementById(targetId);
+                        if(targetSection) {
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    } else {
+                        // 首页链接
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // 为特征卡片添加动画效果
+            const features = document.querySelectorAll('.feature');
+            features.forEach((feature, index) => {
+                feature.style.opacity = '0';
+                feature.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    feature.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    feature.style.opacity = '1';
+                    feature.style.transform = 'translateY(0)';
+                }, 150 * index);
+            });
+            
+            // 为产品型号卡片添加动画效果
+            const modelCards = document.querySelectorAll('.model-card');
+            modelCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 200 * index);
+            });
+            
+            // 为购买按钮添加点击事件
+            const buyButtons = document.querySelectorAll('.model-button');
+            buyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modelName = this.closest('.model-card').querySelector('.model-name').textContent;
+                    alert(`感谢您对${modelName} pad桌面管家的兴趣！我们的客服人员将很快与您联系。`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
